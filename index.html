@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>GSTRETURN</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Your existing React/Vite app bundle -->
+  <script
+    type="module"
+    crossorigin
+    src="https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com/source_code/projects/conv-93hwxpo9vgu8_1769045949668/assets/index-BQKY7lwg.js">
+  </script>
+
+  <link
+    rel="stylesheet"
+    crossorigin
+    href="https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com/source_code/projects/conv-93hwxpo9vgu8_1769045949668/assets/index-BbtQEO9f.css">
+</head>
+
+<body>
+
+  <!-- React mounts here -->
+  <div id="root"></div>
+
+  <!-- ✅ CORS-FREE FORM SUBMIT HANDLER -->
+  <script>
+    document.addEventListener("submit", async function (event) {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+
+      event.preventDefault();
+
+      // Create FormData (NO JSON, NO headers)
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(
+          "https://script.google.com/macros/s/AKfycbwXYh1qy_e5lzru3W5cNB_JMu5zuk9Zy04c2cZ0ty-8Dg8Qoe5Ljl0VTZELVGpfWqFu8Q/exec",
+          {
+            method: "POST",
+            body: formData
+          }
+        );
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          alert("GST data submitted successfully");
+          form.reset();
+        } else {
+          alert("Submission failed");
+          console.error(result);
+        }
+
+      } catch (error) {
+        console.error("Error:", error);
+        alert("Server error. Please try again later.");
+      }
+    }, true);
+  </script>
+
+</body>
+</html>
